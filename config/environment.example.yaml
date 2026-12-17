@@ -1,0 +1,14 @@
+# Copy this file to environment.yaml and fill in the real values.
+# No passwords are needed: authenticate once with
+#     gcloud auth application-default login
+# project_id is the Google Cloud Project ID (not the project name).
+
+environments:
+  dev:
+    project_id: your-gcp-project-id
+    location: US
+    dataset: employees
+  qa:
+    project_id: your-gcp-project-id
+    location: US
+    dataset: employees

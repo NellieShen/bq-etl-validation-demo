@@ -1,0 +1,72 @@
+<html><head><title>DataComPy Report</title><meta charset='UTF-8'/></head><body><pre>DataComPy Comparison
+-------------------
+
+DataFrame Summary
+-----------------
+
+DataFrame   Columns  Rows
+----------  -------  ----
+source_df2        3     9
+target_df2        3     9
+
+
+Column Summary
+--------------
+
+Number of columns in common: 3
+Number of columns in source_df2 but not in target_df2: 0
+Number of columns in target_df2 but not in source_df2: 0
+
+Row Summary
+-----------
+
+Matched on: dept_no
+Any duplicates on match values: Yes
+Default Absolute Tolerance: 0
+Default Relative Tolerance: 0
+Number of rows in common: 8
+Number of rows in source_df2 but not in target_df2: 1
+Number of rows in target_df2 but not in source_df2: 1
+
+Number of rows with some compared columns unequal: 3
+Number of rows with all compared columns equal: 5
+
+Column Comparison
+-----------------
+
+Number of columns compared with some values unequal: 2
+Number of columns compared with all values equal: 1
+Total number of values which compare unequal: 3
+
+Columns with Unequal Values or Types
+------------------------------------
+
+Column     source_df2 dtype  target_df2 dtype  # Unequal  Max Diff  # Null Diff  Rel Tol  Abs Tol
+---------  ----------------  ----------------  ---------  --------  -----------  -------  -------
+dept_name  object            object                    2    0.0000            0   0.0000   0.0000
+status     object            object                    1    0.0000            0   0.0000   0.0000
+
+
+Sample Rows with Unequal Values
+-------------------------------
+
+  dept_no dept_name (source_df2) dept_name (target_df2)
+0    d002               Finance1                Finance
+1    d004            Production1             Production
+
+  dept_no status (source_df2) status (target_df2)
+0    d001              Active             Unknown
+
+
+
+Sample Rows Only in source_df2 (First 200 Columns)
+-------------------------------------------------
+
+  dept_no dept_name  status
+0    d008  Research  Active
+
+Sample Rows Only in target_df2 (First 200 Columns)
+-------------------------------------------------
+
+  dept_no dept_name  status
+0    d007     Sales  Active</pre></body></html>

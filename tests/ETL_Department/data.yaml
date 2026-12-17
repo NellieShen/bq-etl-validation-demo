@@ -1,0 +1,26 @@
+# Test data for the department source-to-target ETL test
+
+source_file_parameter:
+  source_file_name: source_file_departments    # CSV in this folder, without .csv
+  target_table: departments_simple_target
+  join_column: dept_no
+  rename_columns:
+    dept no: dept_no
+    dept name: dept_name
+  value_maps:
+    status:
+      1: Active
+      0: Inactive
+
+# Database connection settings live in config/environment.yaml (shared by all tests)
+
+queries:
+  extract_data_from_target_query1: |
+    SELECT dept_no, dept_name, status
+    FROM employees.departments_simple_target;
+
+columns:
+  Departments_Columns:
+    - dept_no
+    - dept_name
+    - status

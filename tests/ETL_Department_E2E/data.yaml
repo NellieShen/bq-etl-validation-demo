@@ -1,0 +1,41 @@
+# Test data for the department end-to-end ETL test
+#   Phase 1: CSV file              -> departments_source_table
+#   Phase 2: departments_source_table (transformed) -> departments_target_table
+
+source_file_parameter:
+  source_file_name: source_file_departments    # CSV in this folder, without .csv
+  target_table: departments_target_table
+  join_column: dept_no
+  rename_columns:
+    dept no: dept_no
+    dept name: dept_name
+  # No value_maps: status stays as raw 0/1 for Phase 1
+
+# Database connection settings live in config/environment.yaml (shared by all tests)
+
+queries:
+  # Phase 1: raw source table (status stays 0/1)
+  extract_source_table_raw: |
+    SELECT dept_no, dept_name, status
+    FROM employees.departments_source_table;
+
+  # Phase 2: source table with status converted to text labels
+  extract_source_table_transformed: |
+    SELECT dept_no, dept_name,
+        CASE
+            WHEN status = 1 THEN 'Active'
+            WHEN status = 0 THEN 'Inactive'
+            ELSE 'Unknown'
+        END AS status
+    FROM employees.departments_source_table;
+
+  # Phase 2: target table (status already text labels)
+  extract_target_table: |
+    SELECT dept_no, dept_name, status
+    FROM employees.departments_target_table;
+
+columns:
+  Departments_Columns:
+    - dept_no
+    - dept_name
+    - status
